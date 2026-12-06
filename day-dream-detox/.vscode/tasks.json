@@ -1,0 +1,54 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start Backend",
+            "type": "shell",
+            "command": "source .venv/bin/activate && uvicorn main:app --reload",
+            "options": {
+                "cwd": "${workspaceFolder}/backend"
+            },
+            "presentation": {
+                "group": "run",
+                "panel": "split"
+            }
+        },
+        {
+            "label": "Start Frontend",
+            "type": "shell",
+            "command": "npm run dev",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "group": "run",
+                "panel": "split"
+            }
+        },
+        {
+            "label": "Start Mobile",
+            "type": "shell",
+            "command": "npx expo start",
+            "options": {
+                "cwd": "${workspaceFolder}/mobile"
+            },
+            "presentation": {
+                "group": "run",
+                "panel": "split"
+            }
+        },
+        {
+            "label": "Start All",
+            "dependsOn": [
+                "Start Backend",
+                "Start Frontend",
+                "Start Mobile"
+            ],
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

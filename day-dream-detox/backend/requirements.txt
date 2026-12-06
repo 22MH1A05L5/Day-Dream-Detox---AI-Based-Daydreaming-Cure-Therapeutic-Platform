@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pymongo
+passlib
+python-jose[cryptography]
+bcrypt
+python-multipart
+httpx
+python-dotenv
